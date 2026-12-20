@@ -1,4 +1,4 @@
-namespace core;
+namespace format_logfmt_core;
 
 import std;
 

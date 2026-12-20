@@ -1,7 +1,7 @@
 namespace format_logfmt;
 
 import std;
-import .internal.core;
+import .internal.format_logfmt_core;
 
 struct LogField {
     key: u8[..31] = "",
@@ -32,7 +32,7 @@ fn parse_log(line: const u8[:], out: LogRecord&) -> i64 {
             break;
         }
         let ks = p;
-        while p < line.len && core::is_key_char(line[p]) {
+        while p < line.len && format_logfmt_core::is_key_char(line[p]) {
             p += 1;
         }
         let ke = p;
