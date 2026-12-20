@@ -9,5 +9,12 @@ fn main() {
     let rc_q = format_logfmt::parse_log("msg=\"unclosed", rec);
     assert(rc_q == 2 && format_logfmt::logfmt_diagnostic(rc_q) == "unterminated_quote");
     assert(rec.count == 3);
+
+    // Trailing whitespace, invalid key, bad delimiter, capacity exceeded & diagnostic
+    assert(format_logfmt::parse_log("a=1  ", rec) == 0 && rec.count == 1);
+    assert(format_logfmt::parse_log("!bad", rec) == 1);
+    assert(format_logfmt::parse_log("a!b", rec) == 1);
+    assert(format_logfmt::parse_log("k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 k11 k12 k13 k14 k15 k16", rec) == 3);
+    assert(format_logfmt::logfmt_diagnostic(3) == "capacity_exceeded");
     print("E2E OK");
 }
