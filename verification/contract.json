@@ -1,0 +1,8 @@
+{
+  "scope": "logfmt 键值日志解析器，支持未加引号值、双引号含空格/转义值与布尔裸键，报告畸形键与未闭合引号的精确列号。",
+  "domain": "覆盖普通键值、带空格引号值、未闭合引号、空键名与非法键字符共 24 组样本。",
+  "mutant": [
+    "let unclosed_q = p >= line.len;",
+    "let unclosed_q = false;"
+  ]
+}
