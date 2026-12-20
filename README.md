@@ -1,6 +1,6 @@
 # k-format-logfmt
 
-K0356 · 键值日志编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0356 · 键值日志编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 logfmt 键值日志解析器，支持未加引号值、双引号含空格/转义值与布尔裸键，报告畸形键与未闭合引号的精确列号。
 
@@ -11,7 +11,7 @@ logfmt 键值日志解析器，支持未加引号值、双引号含空格/转义
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import format_logfmt;`：
 
 ```sh
-k add kense-labs/k-format-logfmt --version "^0.1.0"
+k add kense-labs/k-format-logfmt --version "^0.1.1"
 k lock
 k audit
 ```
