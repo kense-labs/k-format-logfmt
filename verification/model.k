@@ -36,4 +36,14 @@ fn main() {
             }
         }
     }
+
+    var rec2 = format_logfmt::LogRecord { .. };
+    let rcp = format_logfmt::parse_log("level=info msg=\"hi all\" ok", rec2);
+    var fv: u8[..63] = "";
+    let ok_g = format_logfmt::get_field(rec2, "msg", fv);
+    var fmt_out: u8[..255] = "";
+    let rcf = format_logfmt::format_log(rec2, fmt_out);
+    var fv2: u8[..63] = "";
+    let ok_f = format_logfmt::find_value(fmt_out[..], "level", fv2);
+    law(idx, true, rcp == 0 && rcf == 0 && ok_g && ok_f, fv[..] == "hi all" && fv2[..] == "info");
 }

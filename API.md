@@ -3,8 +3,11 @@
 建议导入名为 `format_logfmt`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_log(input, options) -> Result
-logfmt_diagnostic(error) -> Diagnostic
+parse_log(line, out) -> i64
+get_field(rec, key, out) -> bool
+format_log(rec, out) -> i64
+find_value(line, key, out) -> bool
+logfmt_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

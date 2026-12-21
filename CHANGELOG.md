@@ -2,6 +2,13 @@
 
 All notable changes to `k-format-logfmt` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `get_field(rec, key, out)`: look up a field value by key in a parsed `LogRecord`.
+- `format_log(rec, out)`: serialize a `LogRecord` to logfmt with automatic quoting.
+- `find_value(line, key, out)`: single-key lookup directly on a raw logfmt line.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

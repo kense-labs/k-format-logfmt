@@ -1,6 +1,6 @@
 package {
     name = "format_logfmt"
-    version = "0.1.3"
+    version = "0.2.0"
     license = "MIT"
     edition = "2026"
     description = "K0356 K 键值日志编码 (数据格式与安全 / 文本交换)"
