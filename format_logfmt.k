@@ -14,7 +14,7 @@ struct LogRecord {
     error_col: i64          = 0,
 }
 
-fn logfmt_diagnostic(rc: i64) -> const u8[:] {
+inline fn logfmt_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_key"; }
     if rc == 2 { return "unterminated_quote"; }
@@ -59,7 +59,7 @@ fn parse_log(line: const u8[:], out: LogRecord&) -> i64 {
                     p += 1;
                 }
                 if ve - vs > 63 { return 3; }
-                val = line[vs..ve];
+                val = format_logfmt_core::_k_sub(line[..], vs, ve);
             } else {
                 let vs = p;
                 while p < line.len && line[p] != 32 && line[p] != 9 {
@@ -75,7 +75,7 @@ fn parse_log(line: const u8[:], out: LogRecord&) -> i64 {
         if next.count >= 16 {
             return 3;
         }
-        next.fields[next.count] = LogField { key: line[ks..ke], val: val[..] };
+        next.fields[(next.count) & 15] = LogField { key: format_logfmt_core::_k_sub(line[..], ks, ke), val: val[..] };
         next.count += 1;
     }
     out = next;
