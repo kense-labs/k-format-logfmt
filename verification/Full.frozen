@@ -1,4 +1,4 @@
-# model-check-design freeze: spec=Contract.tla config=Full.cfg at 2026-12-20T12:39Z
+# model-check-design freeze: spec=Contract.tla config=Full.cfg at 2026-12-21T02:39Z
 # Do not edit. Weakening any line needs the user's approval and a fresh judge (references/judge.md).
 inv 9a6db953e19549aba79b4896d590b6c5404aa1123f4ef0863120d11c5db9ce51 ContractHolds
 const Cases 16
